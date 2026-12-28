@@ -1,0 +1,49 @@
+name: cloud-test
+
+# ADVISORY. It is not a required check, so it reports and never blocks a merge.
+#
+# Runs a name from .github/cloud-test.json on a hosted runner through the shared
+# workflow in Colorado-Startups/.github. Cloud first, the Mac last and small:
+# heavy build123d, mne, k-Wave, and Blender jobs run here instead of laptops.
+#
+#   gh workflow run cloud-test.yml --ref <branch> -f script=<name> -f shards=<1 to 8>
+#
+# Pin the shared workflow to a full commit SHA of Colorado-Startups/.github main.
+on:
+  pull_request:
+    paths:
+      - .github/workflows/cloud-test.yml
+      - .github/cloud-test.json
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Commit SHA or branch to test. Empty tests the branch you dispatch from
+        required: false
+        default: ""
+        type: string
+      script:
+        description: A name from .github/cloud-test.json
+        required: true
+        type: string
+      shards:
+        description: Parallel shards, 1 to 8. A script with no shard entry runs as one job
+        required: false
+        default: "1"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloud-test-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  cloud-test:
+    uses: Colorado-Startups/.github/.github/workflows/cloud-test.yml@3237ce8e8c0ec337123fd2d4a0d17476caf887b1 # Colorado-Startups/.github main, PR #4 (2026-11-02)
+    with:
+      ref: ${{ inputs.ref }}
+      script: ${{ inputs.script || 'selftests' }}
+      shards: ${{ inputs.shards || '1' }}
+      # Python 3.11 matches supported build123d, mne, and simulation Linux wheels.
+      python: "3.11"

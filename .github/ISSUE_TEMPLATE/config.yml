@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Feature or improvement idea (Project Board & Discussions)
+    url: https://github.com/Colorado-Startups/neural-halo/discussions
+    about: Propose new form factors, modalities, or simulator features in Discussions.
+  - name: Security vulnerability report
+    url: https://github.com/Colorado-Startups/neural-halo/blob/main/SECURITY.md
+    about: Please follow SECURITY.md instead of opening a public issue.

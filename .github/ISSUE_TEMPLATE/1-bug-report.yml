@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a bounded bug or broken check in docs, specs, or tools.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What broke
+      description: State the exact file, command, or page.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance check
+      description: How we verify the fix.
+    validations:
+      required: true

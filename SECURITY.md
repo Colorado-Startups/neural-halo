@@ -1,13 +1,24 @@
 # Security
 
-## Reporting a vulnerability
+| Report | Where |
+| --- | --- |
+| Preferred | [GitHub private vulnerability reporting](https://github.com/Colorado-Startups/neural-halo/security/advisories/new) |
+| Email | info@coloradostartups.org |
+| Never | A public issue |
 
-Use [GitHub private vulnerability reporting](https://github.com/Colorado-Startups/neural-halo/security/advisories/new) first, or email **paul@coloradostartups.org**. Never open a public issue for a suspected secret leak.
+No bounty. Acknowledgement within seven days is the goal.
 
-First reply goal: within seven days (no bug bounty).
+## Scope
 
-## Controls
+Neural Halo (`Colorado-Startups/neural-halo`) contains public documentation, challenge specifications, parametric hardware and simulation code (`build123d`, `mne`, `k-Wave`, Blender), and a static Three.js 3D explorer. It stores no user neural data, accounts, or backend credentials.
 
-- GitHub secret scanning and push protection plus `gitleaks` binary (`8.30.1`, SHA-256 verified) in `.github/workflows/secret-scan.yml`.
-- Required PR checks (`ci / ci-ok`, `voice-check`, `secret scan`, `DCO`) and squash-only merges on `main`.
-- Full commit SHA pins on workflow `uses:` and least-privilege `contents: read` default permissions.
+Note: Neural Halo is a **Research & Educational Concept Only**. Do not treat any document or script in this repository as clinical guidance or instructions for DIY human neuromodulation.
+
+## Posture
+
+| Control | Status |
+| --- | --- |
+| Branch protection | Active rulesets protect `main` (no direct push or force-push; required checks pinned) |
+| Required checks | `ci / ci-ok`, `voice-check`, `secret scan`, and `DCO` |
+| Secret scanning | GitHub secret scanning, push protection, and `gitleaks 8.30.1` |
+| Copyleft isolation | Zero `AGPL-3.0` Openwater source or CAD files copied into this `CC0 1.0 OR 0BSD` repository |

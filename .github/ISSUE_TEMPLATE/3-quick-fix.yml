@@ -1,0 +1,17 @@
+name: Quick fix
+description: Small bounded fix (CI, link, accessibility, typo) that fits in one quick PR.
+labels: ["good first issue"]
+body:
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Exact bounded change needed.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance check
+    validations:
+      required: true
