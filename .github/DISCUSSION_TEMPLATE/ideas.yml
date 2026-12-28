@@ -1,0 +1,17 @@
+title: "[Idea] "
+labels: ["ideas"]
+body:
+  - type: textarea
+    id: concept
+    attributes:
+      label: Concept and target form factor
+      description: Which form factor (Halo Band, Halo Crown, Halo Rig, or Open Neural Simulator) and Clock (1, 2, or 3)?
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Safety and neurorights considerations
+      description: Note non-invasive boundaries, optical/electrical/ultrasound limits, and local-first privacy.
+    validations:
+      required: true

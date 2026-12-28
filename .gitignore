@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# macOS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# Local build outputs
+_pages/
+*.log
+local/
+
+# Heavy generated hardware / 3D / neuroimaging intermediates (commit curated releases only)
+03_hardware/**/*.stl
+03_hardware/**/*.step
+03_hardware/**/*.fif
+03_hardware/**/*.edf
+03_hardware/**/*.h5
+03_hardware/**/*.nii
+03_hardware/**/*.nii.gz

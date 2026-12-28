@@ -1,0 +1,10 @@
+title: "[Showcase] "
+labels: ["showcase"]
+body:
+  - type: textarea
+    id: work
+    attributes:
+      label: What you built or modeled
+      description: Share renders, CAD concepts, signal notebooks, or sci-fi translations (confirm license and provenance).
+    validations:
+      required: true
