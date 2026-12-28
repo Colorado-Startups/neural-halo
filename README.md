@@ -1,60 +1,46 @@
 # Neural Halo
 
-Open-source community Neural Halo blueprints: ergonomic non-invasive neural interfaces across 3 physical tiers (Halo Band, Halo Crown, Halo Rig) plus an Open Neural Simulator.
+**An open-source community project from Neuron Basin designing a non-invasive optical and quantum brain-body interface across Halo Band, Halo Crown, and Halo Rig.** One shared **Open Neural Simulator** powers all three physical form factors.
 
-Home region: **[Neuron Basin](https://github.com/Colorado-Startups/neuron-basin)** *(formerly Genome Basin)*.
+> **Research & Educational Concept Only.** Neural Halo is a public-domain open-science and hardware-design repository. It is not medical advice, not FDA-cleared, and not instructions for DIY human neuromodulation. Every mass target (`< 60 g`, `< 250 g`, `0 g`) and multi-year milestone is a community design goal unless attributed to a dated source.
 
 ```mermaid
-flowchart LR
-  V["01_vision/<br/>5/10/20-Year Research"] --> C["02_challenges/<br/>Physics & Engineering"]
-  C --> H["03_hardware/<br/>Parametric CAD & Sims"]
-  H --> D["05_3d_vision/ & viewer/<br/>3D Vision + Web Explorer"]
-  H --> B["Bench Demonstrator<br/>Open Test Protocol"]
+flowchart TB
+  SIM["Open Neural Simulator (Shared Clock 1 Engine)<br/>BIDS · BrainFlow · MNE-Python · TVB · MCX / NIRFASTer · SimNIBS · BabelBrain / k-Wave<br/>Safety Gate: IEC 60825-1 / 62471 · IEC 60601-2-10 · ITRUSST · HB24-1058"]
+  SIM --> BAND["Halo Band (Everyday · Clock 1)<br/>&lt; 60 g goal · Dry EEG + fNIRS + PPG<br/>Capped acoustic / 40 Hz sensory feedback"]
+  SIM --> CROWN["Halo Crown (Deep-Work · Clock 2/3)<br/>&lt; 250 g goal · Full cortical optical array<br/>Interlocked tACS / pEMF / 810 nm PBM / tTIS / tFUS"]
+  SIM --> RIG["Halo Rig (Clinic / Lab Ground Truth · Clock 2/3)<br/>0 g counterbalanced gimbal · OPM-MEG + HD-DOT<br/>Distills LaBraM / CBraMod models to Band &amp; Crown"]
 ```
 
-## Quick links
+## Live surfaces
 
-| Resource | Link |
+| Surface | Link | What lives there |
+| --- | --- | --- |
+| **Project Board** | [Project #68 ("Neural Halo")](https://github.com/orgs/Colorado-Startups/projects/68) | 14 session-sized mini-plans (`Ideas`, `Next`, `Doing`, `Done`, `P0` to `P3`) |
+| **Discussions** | [#7 Welcome](https://github.com/Colorado-Startups/neural-halo/discussions/7) · [#8 Form Factors](https://github.com/Colorado-Startups/neural-halo/discussions/8) · [#9 Research Watch](https://github.com/Colorado-Startups/neural-halo/discussions/9) · [#10 Showcase](https://github.com/Colorado-Startups/neural-halo/discussions/10) | Open research, architecture debates, and showcases |
+| **Issues** | [Issues #11 to #14](https://github.com/Colorado-Startups/neural-halo/issues) | Bounded bugs, fact checks, and quick fixes (off-board) |
+| **Wiki** | [wiki/Home.md](wiki/Home.md) (mirrored to [GitHub Wiki](https://github.com/Colorado-Startups/neural-halo/wiki) after 1-click UI bootstrap) | Visual onboarding, research atlas, and safety guide |
+| **Home Region** | [Colorado-Startups/neuron-basin](https://github.com/Colorado-Startups/neuron-basin) | Neuron Basin (formerly `genome-basin`; `genomebasin.co` active until Website cutover) |
+
+## Strategy: Rig-to-Band Distillation Ladder (Option A)
+
+1. **Step 1 (Clock 1, 2026 operating today):** Ship the `$0` Open Neural Simulator and deterministic safety linter. Spec the Halo Band with dry EEG, dual-wavelength fNIRS, PPG, and non-electromagnetic sensory-only feedback (capped dB SPL well below `85 dB SPL`; photosensitive epilepsy warning and opt-out for any `40 Hz` visual flicker).
+2. **Step 2 (Clock 2, 2026 to 2028 piloting and standing up):** Pair Colorado quantum magnetometry anchors (FieldLine Medical, QuSpin, NIST Boulder, JILA) and global `^4He` OPM / HD-DOT rigs with Halo Crown pods. Pod bays enforce hardware interlocks across tACS, pEMF, `810 nm` `40 Hz` tPBM, and Temporal Interference tTIS.
+3. **Step 3 (Clock 3, 2031 to 2046 horizon):** Converge toward unshielded `^4He` OPM and solid-state NV-diamond sensors, miniaturized whole-head holographic SCOS optics, and skull-corrected closed-loop tFUS with air-gapped neurorights.
+
+## Planning repository structure
+
+| Folder | Contents |
 | --- | --- |
-| Project Board (mini-plan cards) | [Open Board](https://github.com/orgs/Colorado-Startups/projects/69) |
-| Discussions (ideas, Q&A, showcases) | [Discussions](https://github.com/Colorado-Startups/neural-halo/discussions) |
-| Starter Issues (bugs and quick fixes) | [Issues](https://github.com/Colorado-Startups/neural-halo/issues) |
-| Wiki (mirrored from `wiki/`) | [Wiki](https://github.com/Colorado-Startups/neural-halo/wiki) |
-| Parent region repository | [Colorado-Startups/neuron-basin](https://github.com/Colorado-Startups/neuron-basin) |
+| [`00_project_system/`](00_project_system/MASTER_PLAN.md) | Master plan, task lifecycle protocol, and shipped ledger |
+| [`01_vision/`](01_vision/three_clock_roadmap.md) | Three-Clock roadmap, architecture spec, dated global research atlas, and sci-fi inspirations |
+| [`02_challenges/`](02_challenges/README.md) | Ten Grand Challenges (`CH-01` to `CH-10`) covering safety, ergonomics, physics, distillation, and neurorights |
+| [`04_tools/`](04_tools/check_repo_integrity.py) | Vendored `voice_lint.py` and stdlib `check_repo_integrity.py` |
+| [`wiki/`](wiki/Home.md) | Visual wiki Markdown (manual mirror via `.github/workflows/wiki.yml` until GitHub Wiki Home page is initialized) |
 
-## Scaling tiers (Three-Clock roadmap)
+## Licensing
 
-| Tier | Clock | Role |
-| --- | --- | --- |
-| **Halo Band** | Clock 1 to 2 | Lightweight everyday forehead/temple band for open EEG + optical biosensing |
-| **Halo Crown** | Clock 2 to 3 | Ergonomic multi-modal crown combining high-density dry EEG, fNIRS, and real-time comfort balancing |
-| **Halo Rig** | Clock 3 | Open laboratory benchtop rig for non-invasive high-channel neural decoding and closed-loop neurostimulation safety research |
-
-Shared software layer: **Open Neural Simulator: shared open-source forward-modeling, artifact-removal, and reproducible decoding benchmark suite underneath all 3 physical tiers.**
-
-## Regional anchors
-
-CU Anschutz Medical Campus, Fitzsimons Innovation Community, and the Denver Basin neurotech and biotech community.
-
-## Non-negotiable honesty guardrails
-
-- Non-invasive first: no surgical implant instructions or clinical diagnosis claims.
-- Every physiological safety limit cites peer-reviewed standards (e.g., IEC 60601 / IEEE C95.1) or is explicitly labeled a design target.
-- Separate consumer wellness prototypes (Clock 1), lab benchmarks (Clock 2), and 5 to 20 year high-resolution non-invasive decoding goals (Clock 3).
-
-## Starter open challenges
-
-| ID | Focus area | Status |
-| --- | --- | --- |
-| `CH-01` | Dry-electrode contact impedance vs long-wear comfort | Open |
-| `CH-02` | Skull scattering and optical SNR limits in fNIRS | Open |
-| `CH-03` | Real-time motion and muscle artifact rejection | Open |
-| `CH-04` | 3-tier ergonomic weight distribution and thermal limits | Open |
-| `CH-05` | Privacy-by-design on-device neural signal processing | Open |
-
-## Contributing and licensing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md), and [LICENSING.md](LICENSING.md). Owned docs, specs, CAD, and 3D designs are dedicated under **CC0 1.0**; code is dual-licensed **CC0 1.0 OR 0BSD**.
+Owned prose, specs, CAD, and 3D assets are dedicated to the public domain under **CC0 1.0** (`LICENSE`). Code is dual-licensed **CC0 1.0 OR 0BSD**. Third-party notices and the Openwater `AGPL-3.0` isolation rule live in [LICENSING.md](LICENSING.md).
 
 ---
 

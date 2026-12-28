@@ -1,0 +1,17 @@
+name: Fact correction
+description: Flag an outdated or inaccurate institution, citation, safety threshold, or date.
+labels: ["documentation"]
+body:
+  - type: input
+    id: file
+    attributes:
+      label: File path or URL
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Correction and primary source URL
+      description: Provide a dated, verifiable primary source.
+    validations:
+      required: true

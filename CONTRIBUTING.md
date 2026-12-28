@@ -1,33 +1,30 @@
 # Contributing to Neural Halo
 
-Thank you for helping build an open, honest, community-designed **Neural Halo**. Everyone follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+Thank you for helping build an open-source, strictly non-invasive optical and quantum brain-body interface from Neuron Basin.
 
-## Work tracking
+## Before you open a pull request
 
-- **Feature or improvement mini-plans:** track on the [Neural Halo Project Board](https://github.com/orgs/Colorado-Startups/projects/69).
-- **Bugs, fact corrections, and quick fixes:** open a [GitHub Issue](https://github.com/Colorado-Startups/neural-halo/issues).
-- **Research ideas, physics debate, and 3D showcases:** post in [Discussions](https://github.com/Colorado-Startups/neural-halo/discussions).
-
-## Submitting a pull request
-
-1. Fork and branch from `main`.
-2. Enable local hooks once per clone: `git config core.hooksPath .githooks`.
-3. Run fast checks:
+1. Enable local hooks once per clone: `git config core.hooksPath .githooks`.
+2. Branch off `origin/main` and sign off every commit with DCO (`git commit -s`).
+3. Keep prose plain and direct with zero em dashes and zero en dashes.
+4. Keep the Three Clocks strictly apart (`Clock 1` `2026`, `Clock 2` `2026` to `2028`, `Clock 3` `2031` to `2046`).
+5. Never submit surgical designs, DIY human neuromodulation instructions, unattributed figures, or Openwater `AGPL-3.0` files.
+6. Run the local self-tests before pushing:
    ```bash
    python3 04_tools/voice_lint.py --self-test
+   python3 04_tools/check_repo_integrity.py --self-test
+   python3 04_tools/check_repo_integrity.py
    bash .claude/hooks/pm-check-voice.sh --self-test
    bash .claude/hooks/pm-guard-bypass.sh --self-test
    bash .githooks/pre-commit --self-test
    ```
-4. Sign off every commit (`git commit -s`) to certify the Developer Certificate of Origin.
-5. Open a pull request. Complete honest verification notes and keep zero em dashes and zero spaced en dashes.
 
-## Honesty rules
+## Where work belongs
 
-- Non-invasive first: no surgical implant instructions or clinical diagnosis claims.
-- Every physiological safety limit cites peer-reviewed standards (e.g., IEC 60601 / IEEE C95.1) or is explicitly labeled a design target.
-- Separate consumer wellness prototypes (Clock 1), lab benchmarks (Clock 2), and 5 to 20 year high-resolution non-invasive decoding goals (Clock 3).
+- **Features and improvements:** mini-plan cards on [Project Board #68](https://github.com/orgs/Colorado-Startups/projects/68).
+- **Bugs, fact checks, and quick fixes:** off-board [GitHub Issues](https://github.com/Colorado-Startups/neural-halo/issues).
+- **Open architecture, research, and sci-fi concepts:** [GitHub Discussions](https://github.com/Colorado-Startups/neural-halo/discussions).
 
-## Licensing
+## Licensing of contributions
 
-Contributions enter under **CC0 1.0** for docs, specs, CAD, and 3D, and **CC0 1.0 OR 0BSD** for code. See [LICENSING.md](LICENSING.md).
+By opening a pull request, you dedicate owned prose, specs, CAD, and 3D assets under **CC0 1.0**. You dual-license owned code under **CC0 1.0 OR 0BSD**. See [LICENSING.md](LICENSING.md).

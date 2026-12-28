@@ -1,0 +1,15 @@
+title: "[Research] "
+labels: ["research"]
+body:
+  - type: input
+    id: source
+    attributes:
+      label: Paper or lab link (with publication date)
+    validations:
+      required: true
+  - type: textarea
+    id: takeaway
+    attributes:
+      label: Relevance to Neural Halo (CH-01 to CH-10)
+    validations:
+      required: true

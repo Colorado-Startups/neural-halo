@@ -1,3 +1,3 @@
-# Neural Halo: CLAUDE.md
+# CLAUDE.md
 
-See [`AGENTS.md`](AGENTS.md) for the canonical operating manual for all AI agents and automated contributors working in `Colorado-Startups/neural-halo`.
+See [`AGENTS.md`](AGENTS.md) for all repository rules, safety standards, Three-Clock honesty guardrails, WCAG 2.2 palette rules, work tracking split, and verification commands.
