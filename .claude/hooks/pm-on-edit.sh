@@ -30,7 +30,8 @@ if [ -r "$script" ]; then
   out="$(printf '%s\n' "$out" \
     | grep -vE ': clean$|: [0-9]+ FAIL, [0-9]+ WARN$' || true)"
   if [ -n "$out" ]; then
-    printf '%s\n' "$out" >&2
+    # Claude Code ignores stderr on exit 0 for PostToolUse; emit additionalContext JSON on stdout.
+    printf '%s' "$out" | python3 -c 'import json, sys; print(json.dumps({"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": sys.stdin.read()}}))'
   fi
 fi
 

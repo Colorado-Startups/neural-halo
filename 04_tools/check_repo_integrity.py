@@ -114,6 +114,29 @@ def validate_provenance_entry(entry: object, index: int) -> list[str]:
     return errors
 
 
+def extract_h2_headings(text: str) -> set[str]:
+    """Return exact '## ...' headings outside fenced code blocks."""
+    headings: set[str] = set()
+    fence_char = ""
+    fence_len = 0
+    for line in text.splitlines():
+        stripped = line.lstrip()
+        fence_match = re.match(r"^(`{3,}|~{3,})", stripped)
+        if fence_match:
+            token = fence_match.group(1)
+            if not fence_char:
+                fence_char, fence_len = token[0], len(token)
+            elif token[0] == fence_char and len(token) >= fence_len and not stripped[len(token):].strip():
+                fence_char, fence_len = "", 0
+            continue
+        if fence_char:
+            continue
+        m = re.match(r"^(##\s+.*?)\s*$", stripped)
+        if m:
+            headings.add(re.sub(r"\s+", " ", m.group(1)))
+    return headings
+
+
 def check_footer(path: Path, rel_path: str) -> list[str]:
     try:
         lines = [ln.strip() for ln in path.read_text(encoding="utf-8").splitlines() if ln.strip()]
@@ -153,8 +176,9 @@ def check_repo(root: Path) -> list[str]:
             except UnicodeDecodeError as exc:
                 errors.append(f"{rel}: FAIL [invalid-utf8] {exc}")
                 continue
+            h2_headings = extract_h2_headings(body)
             for heading in REQUIRED_CHALLENGE_HEADINGS:
-                if heading not in body:
+                if heading not in h2_headings:
                     errors.append(f"{rel}: FAIL [challenge-heading] missing '{heading}'")
 
     prov = root / "05_3d_vision" / "provenance.json"
@@ -243,11 +267,12 @@ def self_test() -> int:
         for i in range(1, 11):
             body = "\n".join(REQUIRED_CHALLENGE_HEADINGS) + "\n"
             if i == 1:
-                body = "## Problem Statement\n"
+                # '### Target Goal' and a fenced '## How to Contribute' must not satisfy h2 checks.
+                body = "## Problem Statement\n## Current State\n### Target Goal\n```md\n## How to Contribute\n```\n"
             (ch / f"CH-{i:02d}_topic.md").write_text(body, encoding="utf-8")
         errs = check_repo(root)
-        if not any("challenge-heading" in e for e in errs):
-            failures.append(f"did not catch missing challenge heading: {errs}")
+        if not (any("missing '## Target Goal'" in e for e in errs) and any("missing '## How to Contribute'" in e for e in errs)):
+            failures.append(f"did not reject h3 or fenced challenge headings: {errs}")
 
         prov_dir = root / "05_3d_vision"
         prov_dir.mkdir()
