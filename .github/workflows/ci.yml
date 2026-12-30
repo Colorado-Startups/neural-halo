@@ -21,6 +21,12 @@ jobs:
         python3 04_tools/voice_lint.py --self-test
         python3 04_tools/check_repo_integrity.py --self-test
         python3 04_tools/check_repo_integrity.py
+        python3 -m py_compile 03_hardware/neural_simulator/safety_interlock_sim.py 03_hardware/mechanical_cad/halo_envelopes.py 03_hardware/optics_acoustics/skull_transport_starter.py 05_3d_vision/blender/generate_halo_scenes.py
+        python3 03_hardware/neural_simulator/safety_interlock_sim.py --dry-run
+        python3 03_hardware/neural_simulator/safety_interlock_sim.py --self-test
+        python3 03_hardware/mechanical_cad/halo_envelopes.py --dry-run
+        python3 03_hardware/optics_acoustics/skull_transport_starter.py --dry-run
+        python3 05_3d_vision/blender/generate_halo_scenes.py --dry-run
         bash .claude/hooks/pm-check-voice.sh --self-test
         bash .claude/hooks/pm-guard-bypass.sh --self-test
         bash .githooks/pre-commit --self-test
