@@ -20,7 +20,7 @@ flowchart TB
 | **Discussions** | [#7 Welcome](https://github.com/Colorado-Startups/neural-halo/discussions/7) · [#8 Form Factors](https://github.com/Colorado-Startups/neural-halo/discussions/8) · [#9 Research Watch](https://github.com/Colorado-Startups/neural-halo/discussions/9) · [#10 Showcase](https://github.com/Colorado-Startups/neural-halo/discussions/10) | Open research, architecture debates, and showcases |
 | **Issues** | [Issues #11 to #14](https://github.com/Colorado-Startups/neural-halo/issues) | Bounded bugs, fact checks, and quick fixes (off-board) |
 | **Wiki** | [wiki/Home.md](wiki/Home.md) (mirrored to [GitHub Wiki](https://github.com/Colorado-Startups/neural-halo/wiki) after 1-click UI bootstrap) | Visual onboarding, research atlas, and safety guide |
-| **Home Region** | [Colorado-Startups/neuron-basin](https://github.com/Colorado-Startups/neuron-basin) | Neuron Basin (formerly `genome-basin`; `genomebasin.co` active until Website cutover) |
+| **Home Region** | [Colorado-Startups/neuron-basin](https://github.com/Colorado-Startups/neuron-basin) | Neuron Basin ([`neuron-basin.coloradostartups.org`](https://neuron-basin.coloradostartups.org)) |
 
 ## Strategy: Rig-to-Band Distillation Ladder (Option A)
 

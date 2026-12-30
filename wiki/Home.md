@@ -23,7 +23,7 @@ flowchart LR
 | [3D and CAD Pipeline](3D-and-CAD-Pipeline) | Cloud-first `$0` toolchain, WCAG 2.2 `#001970` / `#006B72` / `#14DFE0` palette |
 | [How to Contribute](How-to-Contribute) | Board `#68` mini-plans vs Issues `#11` to `#14` vs Discussions `#7` to `#10` |
 | [Project Board #68](https://github.com/orgs/Colorado-Startups/projects/68) | 14 session-sized feature and improvement mini-plan cards |
-| [Neuron Basin](https://github.com/Colorado-Startups/neuron-basin) | Parent regional repo (formerly `genome-basin`) |
+| [Neuron Basin](https://github.com/Colorado-Startups/neuron-basin) | Parent regional repo ([`neuron-basin.coloradostartups.org`](https://neuron-basin.coloradostartups.org)) |
 
 ---
 

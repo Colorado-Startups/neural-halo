@@ -2,7 +2,7 @@
 
 - **Initialized:** `2026-12-27`
 - **Strategy:** Option A (Rig-to-Band Distillation Ladder)
-- **Home region:** [Neuron Basin (`Colorado-Startups/neuron-basin`)](https://github.com/Colorado-Startups/neuron-basin) *(formerly `genome-basin`)*
+- **Home region:** [Neuron Basin (`Colorado-Startups/neuron-basin`)](https://github.com/Colorado-Startups/neuron-basin) ([`neuron-basin.coloradostartups.org`](https://neuron-basin.coloradostartups.org))
 - **Canonical Project Board:** [Board #68 ("Neural Halo")](https://github.com/orgs/Colorado-Startups/projects/68) *(Board #69 closed as duplicate)*
 - **Discussions:** [#7 Welcome](https://github.com/Colorado-Startups/neural-halo/discussions/7), [#8 Form Factors](https://github.com/Colorado-Startups/neural-halo/discussions/8), [#9 Research Watch](https://github.com/Colorado-Startups/neural-halo/discussions/9), [#10 Showcase](https://github.com/Colorado-Startups/neural-halo/discussions/10)
 - **Off-board Issues:** [#11](https://github.com/Colorado-Startups/neural-halo/issues/11), [#12](https://github.com/Colorado-Startups/neural-halo/issues/12), [#13](https://github.com/Colorado-Startups/neural-halo/issues/13), [#14](https://github.com/Colorado-Startups/neural-halo/issues/14)
