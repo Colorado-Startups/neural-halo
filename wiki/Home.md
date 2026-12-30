@@ -17,6 +17,7 @@ flowchart LR
 | Page | Purpose |
 | --- | --- |
 | [Architecture and Form Factors](Architecture-and-Form-Factors) | Option A Rig-to-Band Ladder: Band (`< 60 g`), Crown (`< 250 g`), Rig (`0 g`) |
+| [Interactive 3D Explorer](https://colorado-startups.github.io/neural-halo/) | Live zero-CDN Three.js viewer (`Halo Band`, `Halo Crown`, `Halo Rig`), shipped with [`03_hardware/`](https://github.com/Colorado-Startups/neural-halo/tree/main/03_hardware) and [`05_3d_vision/`](https://github.com/Colorado-Startups/neural-halo/tree/main/05_3d_vision) (PR #20, `17de404c`) |
 | [Global Research Atlas](Global-Research-Atlas) | Verified Neuron Basin, Colorado, and global labs (`2026-12-27`) |
 | [Grand Challenges](Grand-Challenges) | Ten open walls (`CH-01` to `CH-10`) across safety, physics, and neurorights |
 | [Safety and Neurorights](Safety-and-Neurorights) | Zero-surgery boundary, IEC/ITRUSST limits, HB24-1058 alignment, `AGPL-3.0` isolation |
