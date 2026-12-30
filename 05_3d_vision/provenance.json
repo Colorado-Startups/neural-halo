@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "assets": [
+    {
+      "asset": "05_3d_vision/blender/generate_halo_scenes.py",
+      "tool": "Blender 4.x Python (procedural)",
+      "license": "CC0-1.0 OR 0BSD",
+      "ai_generated": false,
+      "source_notes": "Original procedural geometry script built for Colorado-Startups/neural-halo covering halo_band, halo_crown, and halo_rig using the #001970 brand floor palette."
+    },
+    {
+      "asset": "03_hardware/mechanical_cad/halo_envelopes.py",
+      "tool": "build123d (parametric CAD-as-code)",
+      "license": "CC0-1.0 OR 0BSD",
+      "ai_generated": false,
+      "source_notes": "Original parametric S/M/L head-clearance envelope definitions for Halo Band (< 60 g goal), Halo Crown (< 250 g goal), and Halo Rig (0 g counterbalanced gimbal goal)."
+    },
+    {
+      "asset": "03_hardware/neural_simulator/safety_interlock_sim.py",
+      "tool": "Python 3 stdlib (safety interlock simulator)",
+      "license": "CC0-1.0 OR 0BSD",
+      "ai_generated": false,
+      "source_notes": "Original Clock 1 Open Neural Simulator safety gate validating IEC 60825-1/62471 optical, IEC 60601-2-10 electrical, ITRUSST tFUS, and Halo Band sensory caps. Zero AGPL-3.0 code."
+    },
+    {
+      "asset": "03_hardware/optics_acoustics/skull_transport_starter.py",
+      "tool": "Python 3 stdlib (physics parameter budget starter)",
+      "license": "CC0-1.0 OR 0BSD",
+      "ai_generated": false,
+      "source_notes": "Original starter parameter budgets targeting MCX/NIRFASTer optical skull scattering and BabelBrain/k-Wave/SimNIBS acoustic and E-field solvers. Zero AGPL-3.0 code."
+    }
+  ]
+}

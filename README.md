@@ -16,6 +16,7 @@ flowchart TB
 
 | Surface | Link | What lives there |
 | --- | --- | --- |
+| **3D Explorer** | [colorado-startups.github.io/neural-halo](https://colorado-startups.github.io/neural-halo/) | Zero-CDN interactive Three.js explorer for Halo Band, Halo Crown, and Halo Rig (`viewer/`, `.github/workflows/pages.yml`) |
 | **Project Board** | [Project #68 ("Neural Halo")](https://github.com/orgs/Colorado-Startups/projects/68) | 14 session-sized mini-plans (`Ideas`, `Next`, `Doing`, `Done`, `P0` to `P3`) |
 | **Discussions** | [#7 Welcome](https://github.com/Colorado-Startups/neural-halo/discussions/7) · [#8 Form Factors](https://github.com/Colorado-Startups/neural-halo/discussions/8) · [#9 Research Watch](https://github.com/Colorado-Startups/neural-halo/discussions/9) · [#10 Showcase](https://github.com/Colorado-Startups/neural-halo/discussions/10) | Open research, architecture debates, and showcases |
 | **Issues** | [Issues #11 to #14](https://github.com/Colorado-Startups/neural-halo/issues) | Bounded bugs, fact checks, and quick fixes (off-board) |
@@ -35,7 +36,10 @@ flowchart TB
 | [`00_project_system/`](00_project_system/MASTER_PLAN.md) | Master plan, task lifecycle protocol, and shipped ledger |
 | [`01_vision/`](01_vision/three_clock_roadmap.md) | Three-Clock roadmap, architecture spec, dated global research atlas, and sci-fi inspirations |
 | [`02_challenges/`](02_challenges/README.md) | Ten Grand Challenges (`CH-01` to `CH-10`) covering safety, ergonomics, physics, distillation, and neurorights |
+| [`03_hardware/`](03_hardware/neural_simulator/README.md) | Clock 1 Open Neural Simulator safety interlock gate, parametric `build123d` S/M/L envelopes, and optical/acoustic skull-transport starter |
 | [`04_tools/`](04_tools/check_repo_integrity.py) | Vendored `voice_lint.py` and stdlib `check_repo_integrity.py` |
+| [`05_3d_vision/`](05_3d_vision/README.md) | Headless Blender procedural scene generator and asset provenance ledger (`provenance.json`) |
+| [`viewer/`](viewer/index.html) | Zero-CDN interactive Three.js 3D Explorer deployed via `.github/workflows/pages.yml` |
 | [`wiki/`](wiki/Home.md) | Visual wiki Markdown (manual mirror via `.github/workflows/wiki.yml` until GitHub Wiki Home page is initialized) |
 
 ## Licensing
