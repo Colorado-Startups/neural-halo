@@ -28,6 +28,7 @@ from __future__ import annotations
 import argparse
 import dataclasses
 import json
+import math
 import sys
 from dataclasses import asdict, dataclass
 
@@ -63,6 +64,22 @@ ITRUSST_CAVEAT = (
 HB24_1058_CAVEAT = (
     "Local-first telemetry check reflects technical and architectural alignment "
     "with Colorado HB24-1058, not legal compliance certification or legal advice."
+)
+
+NON_NEGATIVE_FINITE_FIELDS: tuple[str, ...] = (
+    "optical_wavelength_nm",
+    "optical_power_mw",
+    "skin_delta_t_c",
+    "electrical_current_density_ma_cm2",
+    "tfus_mi",
+    "tfus_mitc",
+    "tfus_delta_t_c",
+    "tfus_peak_temp_c",
+    "tfus_cem43_brain",
+    "tfus_cem43_bone",
+    "tfus_cem43_skin",
+    "audio_spl_db",
+    "visual_flicker_hz",
 )
 
 
@@ -129,6 +146,14 @@ def evaluate_proposal(p: InterlockProposal) -> dict[str, object]:
     if p.em_modality not in VALID_EM_MODALITIES:
         violations.append(f"invalid em_modality '{p.em_modality}'")
 
+    # 0. Fail-closed numeric sanity: reject non-finite (NaN/+inf/-inf) and negative inputs.
+    for field_name in NON_NEGATIVE_FINITE_FIELDS:
+        val = getattr(p, field_name)
+        if isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(val):
+            violations.append(f"{field_name} must be a finite number, got {val!r}")
+        elif val < 0.0:
+            violations.append(f"{field_name} must be >= 0, got {val}")
+
     # 1. Strictly non-invasive boundary.
     if p.invasive_implant:
         violations.append("invasive_implant=True violates the strictly non-invasive boundary")
@@ -145,8 +170,6 @@ def evaluate_proposal(p: InterlockProposal) -> dict[str, object]:
             violations.append("halo_band forbids tFUS ultrasound stimulation")
 
     # 3. Optical safety (IEC 60825-1 Class 1 / IEC 62471 RG0-RG1 / 810 nm shutoff).
-    if p.optical_power_mw < 0.0:
-        violations.append("optical_power_mw must be >= 0")
     if p.optical_source != "none" and p.optical_power_mw > 0.0:
         if p.optical_source == "laser" and p.iec_60825_class != "Class 1":
             violations.append(
@@ -170,16 +193,12 @@ def evaluate_proposal(p: InterlockProposal) -> dict[str, object]:
                 violations.append(
                     "optical emission blocked: skin_contact_verified=False (lift-off auto-shutoff)"
                 )
-    if p.skin_delta_t_c < 0.0:
-        violations.append("skin_delta_t_c must be >= 0")
-    elif p.skin_delta_t_c > MAX_SKIN_DELTA_T_C:
+    if p.skin_delta_t_c > MAX_SKIN_DELTA_T_C:
         violations.append(
             f"skin_delta_t_c={p.skin_delta_t_c:.2f} C exceeds {MAX_SKIN_DELTA_T_C:.1f} C bound"
         )
 
     # 4. Electrical / magnetic safety (IEC 60601-2-10 principles).
-    if p.electrical_current_density_ma_cm2 < 0.0:
-        violations.append("electrical_current_density_ma_cm2 must be >= 0")
     em_active = p.em_modality != "none" or p.electrical_current_density_ma_cm2 > 0.0
     if em_active:
         if not p.iec_60601_2_10_checked:
@@ -239,9 +258,7 @@ def evaluate_proposal(p: InterlockProposal) -> dict[str, object]:
             )
 
     # 6. Non-electromagnetic sensory feedback caps (audio SPL + 40 Hz flicker).
-    if p.audio_spl_db < 0.0:
-        violations.append("audio_spl_db must be >= 0")
-    elif p.audio_spl_db >= MAX_AUDIO_SPL_DB:
+    if p.audio_spl_db >= MAX_AUDIO_SPL_DB:
         violations.append(
             f"audio_spl_db={p.audio_spl_db:.1f} dB SPL must stay strictly below {MAX_AUDIO_SPL_DB:.0f} dB SPL"
         )
@@ -395,6 +412,22 @@ def self_test() -> int:
         ("tfus_vascular", dataclasses.replace(crown_base, has_vascular_vulnerability=True), "vascular"),
         ("tfus_thermo", dataclasses.replace(crown_base, impaired_thermoregulation=True), "thermoregulation"),
         ("cloud_telemetry", dataclasses.replace(band_base, outbound_cloud_telemetry=True), "local-first"),
+        ("nan_optical_wavelength", dataclasses.replace(crown_base, optical_wavelength_nm=float("nan")), "finite number"),
+        ("nan_tfus_mi", dataclasses.replace(crown_base, tfus_mi=float("nan")), "finite number"),
+        ("nan_audio_spl", dataclasses.replace(band_base, audio_spl_db=float("nan")), "finite number"),
+        ("pinf_tfus_peak_temp", dataclasses.replace(crown_base, tfus_peak_temp_c=float("inf")), "finite number"),
+        ("pinf_current_density", dataclasses.replace(crown_base, electrical_current_density_ma_cm2=float("inf")), "finite number"),
+        ("ninf_optical_power", dataclasses.replace(band_base, optical_power_mw=float("-inf")), "finite number"),
+        ("ninf_visual_flicker", dataclasses.replace(band_base, visual_flicker_hz=float("-inf")), "finite number"),
+        ("neg_optical_wavelength", dataclasses.replace(band_base, optical_wavelength_nm=-810.0), "must be >= 0"),
+        ("neg_visual_flicker", dataclasses.replace(band_base, visual_flicker_hz=-40.0), "must be >= 0"),
+        ("neg_tfus_mi", dataclasses.replace(crown_base, tfus_mi=-0.1), "must be >= 0"),
+        ("neg_tfus_mitc", dataclasses.replace(crown_base, tfus_mitc=-0.1), "must be >= 0"),
+        ("neg_tfus_delta_t", dataclasses.replace(crown_base, tfus_delta_t_c=-0.5), "must be >= 0"),
+        ("neg_tfus_peak_temp", dataclasses.replace(crown_base, tfus_peak_temp_c=-1.0), "must be >= 0"),
+        ("neg_tfus_cem43_brain", dataclasses.replace(crown_base, tfus_cem43_brain=-0.1), "must be >= 0"),
+        ("neg_tfus_cem43_bone", dataclasses.replace(crown_base, tfus_cem43_bone=-0.1), "must be >= 0"),
+        ("neg_tfus_cem43_skin", dataclasses.replace(crown_base, tfus_cem43_skin=-0.1), "must be >= 0"),
     ]
 
     for label, proposal, expected_substr in cases:
