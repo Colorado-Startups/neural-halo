@@ -8,6 +8,7 @@
 
 ---
 
+- [Interactive 3D Explorer](https://colorado-startups.github.io/neural-halo/)
 - [GitHub Repo](https://github.com/Colorado-Startups/neural-halo)
 - [Project Board #68](https://github.com/orgs/Colorado-Startups/projects/68)
 - [Discussions (#7 to #10)](https://github.com/Colorado-Startups/neural-halo/discussions)

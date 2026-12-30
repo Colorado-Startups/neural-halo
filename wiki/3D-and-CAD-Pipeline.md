@@ -2,11 +2,11 @@
 
 All heavy builds (`build123d`, `mne`, `k-Wave`, Blender) run in cloud CI via `.github/cloud-test.json` at `$0` spend (no local laptop load, no paid Meshy credits).
 
-| Layer | Planned Tool | License |
+| Layer | Tool and Shipped Path (PR #20, `17de404c`) | License |
 | --- | --- | --- |
-| Parametric mechanical CAD | `build123d==0.14.0` (cloud export) | `CC0 1.0 OR 0BSD` |
-| Procedural 3D renders | Headless `Blender` 4.x | `CC0 1.0 OR 0BSD` |
-| Browser 3D explorer | Vendored `Three.js` `0.170.0` (zero CDNs) | MIT (`LICENSES/MIT-threejs.txt`) |
+| Parametric mechanical CAD | `build123d==0.14.0` (cloud export), shipped in [`03_hardware/`](https://github.com/Colorado-Startups/neural-halo/tree/main/03_hardware) | `CC0 1.0 OR 0BSD` |
+| Procedural 3D renders | Headless `Blender` 4.x, shipped in [`05_3d_vision/`](https://github.com/Colorado-Startups/neural-halo/tree/main/05_3d_vision) | `CC0 1.0 OR 0BSD` |
+| Browser 3D explorer | Vendored `Three.js` `0.170.0` (zero CDNs), live from [`viewer/`](https://github.com/Colorado-Startups/neural-halo/tree/main/viewer) at [colorado-startups.github.io/neural-halo](https://colorado-startups.github.io/neural-halo/) | MIT (`LICENSES/MIT-threejs.txt`) |
 
 ## Palette and WCAG 2.2 AA
 
