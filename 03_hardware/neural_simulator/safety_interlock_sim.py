@@ -69,6 +69,7 @@ HB24_1058_CAVEAT = (
 NON_NEGATIVE_FINITE_FIELDS: tuple[str, ...] = (
     "optical_wavelength_nm",
     "optical_power_mw",
+    "iec_62471_risk_group",
     "skin_delta_t_c",
     "electrical_current_density_ma_cm2",
     "tfus_mi",
@@ -146,13 +147,31 @@ def evaluate_proposal(p: InterlockProposal) -> dict[str, object]:
     if p.em_modality not in VALID_EM_MODALITIES:
         violations.append(f"invalid em_modality '{p.em_modality}'")
 
-    # 0. Fail-closed numeric sanity: reject non-finite (NaN/+inf/-inf) and negative inputs.
+    # 0. Fail-closed numeric sanity: reject bool, non-numeric, non-finite (NaN/+inf/-inf), and negative inputs.
+    invalid_numeric = False
     for field_name in NON_NEGATIVE_FINITE_FIELDS:
         val = getattr(p, field_name)
-        if isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(val):
+        if field_name == "iec_62471_risk_group":
+            if isinstance(val, bool) or not isinstance(val, int):
+                violations.append(f"{field_name} must be an integer, got {val!r}")
+                invalid_numeric = True
+                continue
+        elif isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(val):
             violations.append(f"{field_name} must be a finite number, got {val!r}")
-        elif val < 0.0:
+            invalid_numeric = True
+            continue
+        if val < 0.0:
             violations.append(f"{field_name} must be >= 0, got {val}")
+            invalid_numeric = True
+    if invalid_numeric:
+        return {
+            "name": p.name,
+            "tier": p.tier,
+            "status": "reject",
+            "violations": violations,
+            "warnings": warnings,
+            "caveats": caveats,
+        }
 
     # 1. Strictly non-invasive boundary.
     if p.invasive_implant:
@@ -428,6 +447,10 @@ def self_test() -> int:
         ("neg_tfus_cem43_brain", dataclasses.replace(crown_base, tfus_cem43_brain=-0.1), "must be >= 0"),
         ("neg_tfus_cem43_bone", dataclasses.replace(crown_base, tfus_cem43_bone=-0.1), "must be >= 0"),
         ("neg_tfus_cem43_skin", dataclasses.replace(crown_base, tfus_cem43_skin=-0.1), "must be >= 0"),
+        ("bool_led_rg", dataclasses.replace(band_base, iec_62471_risk_group=True), "must be an integer"),  # type: ignore[arg-type]
+        ("bool_audio_spl", dataclasses.replace(band_base, audio_spl_db=True), "finite number"),  # type: ignore[arg-type]
+        ("str_optical_power", dataclasses.replace(band_base, optical_power_mw="bad"), "finite number"),  # type: ignore[arg-type]
+        ("str_tfus_mi", dataclasses.replace(crown_base, tfus_mi="bad"), "finite number"),  # type: ignore[arg-type]
     ]
 
     for label, proposal, expected_substr in cases:
